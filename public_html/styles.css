@@ -27,3 +27,9 @@ img {
     grid-template-columns: 65% 35%;
 }
 
+.error {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
