@@ -19,7 +19,6 @@ query_string = os.environ.get("QUERY_STRING", "")
 
 received_data = {}
 
-# ✅ Added: Handle different methods
 if method == "GET":
     if query_string:
         parsed = parse_qs(query_string)
@@ -38,7 +37,6 @@ elif method in ["POST", "PUT", "DELETE"]:
             parsed = parse_qs(request_body)
             received_data = {k: v[0] if len(v) == 1 else v for k, v in parsed.items()}
 
-# ✅ Changed: Echo the received data
 response = {
     "status": "success",
     "echo": {
