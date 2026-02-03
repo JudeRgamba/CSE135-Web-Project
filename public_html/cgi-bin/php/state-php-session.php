@@ -30,12 +30,10 @@ Content-Type: text/html
 <!DOCTYPE html>
 <html>
 <head>
+    <script src="https://cdn.logr-in.com/LogRocket.min.js" crossorigin="anonymous"></script>
+    <script>window.LogRocket && window.LogRocket.init('sucjl8/cse-135-website');</script>
     <title>PHP State Demo</title>
     <style>body { font-family: 'Trebuchet MS', sans-serif; padding: 20px; }</style>
-    <script src="https://cdn.logrocket.io/LogRocket.min.js"></script>
-    <script>
-        window.LogRocket && window.LogRocket.init('sucjl8/cse-135-website');
-    </script>
 </head>
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-L0VNC8ERGE"></script>

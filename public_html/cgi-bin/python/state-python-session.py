@@ -75,11 +75,9 @@ saved_name = sess_data.get('username')
 html = f"""
 <!DOCTYPE html>
 <html>
-<head><title>Python State Demo</title>
-<script src="https://cdn.logrocket.io/LogRocket.min.js"></script>
-<script>
-    window.LogRocket && window.LogRocket.init('sucjl8/cse-135-website');
-</script>
+<head><script src="https://cdn.logr-in.com/LogRocket.min.js" crossorigin="anonymous"></script>
+<script>window.LogRocket && window.LogRocket.init('sucjl8/cse-135-website');</script>
+<title>Python State Demo</title>
 </head>
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-L0VNC8ERGE"></script>
