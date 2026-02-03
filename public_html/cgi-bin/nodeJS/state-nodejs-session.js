@@ -78,7 +78,14 @@ process.stdin.on('end', () => {
     console.log(`
     <!DOCTYPE html>
     <html>
-    <head><script src="https://cdn.logr-in.com/LogRocket.min.js" crossorigin="anonymous"></script>
+    <head>
+    <!-- Privacy-friendly analytics by Plausible -->
+<script async src="https://plausible.io/js/pa-6mUzJ5gLXB_ET3wkeurlg.js"></script>
+<script>
+  window.plausible=window.plausible||function(){(plausible.q=plausible.q||[]).push(arguments)},plausible.init=plausible.init||function(i){plausible.o=i||{}};
+  plausible.init()
+</script>
+<script src="https://cdn.logr-in.com/LogRocket.min.js" crossorigin="anonymous"></script>
 <script>window.LogRocket && window.LogRocket.init('sucjl8/cse-135-website');</script>
 <title>Node State Demo</title>
     </head>
