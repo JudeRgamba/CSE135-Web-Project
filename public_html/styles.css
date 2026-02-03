@@ -1,6 +1,9 @@
 html {
     background-color: #D9DDDC;
 }
+body {
+    font-family: 'Trebuchet MS', sans-serif;
+}
 header {
     display: grid;
     grid-template-columns: 1fr 1fr; 
@@ -11,6 +14,7 @@ header {
     background-color: #777B7E;
     padding: 10px 5px;
     align-items: center;
+    border-radius: 5px;
 }
  
 .hw-info {
@@ -19,6 +23,7 @@ header {
     gap: 20px;
     background-color: #777B7E;
     padding: 10px 5px;
+    border-radius: 5px;
 }
 
 img {
