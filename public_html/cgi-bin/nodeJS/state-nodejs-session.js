@@ -79,7 +79,7 @@ process.stdin.on('end', () => {
     <!DOCTYPE html>
     <html>
     <head><title>Node State Demo</title></head>
-    <style>body { font-family: sans-serif; padding: 20px; }</style>
+    <style>body { font-family:'Trebuchet MS', sans-serif; padding: 20px; }</style>
     <body>
     `);
 

@@ -31,7 +31,7 @@ Content-Type: text/html
 <html>
 <head>
     <title>PHP State Demo</title>
-    <style>body { font-family: sans-serif; padding: 20px; }</style>
+    <style>body { font-family: 'Trebuchet MS', sans-serif; padding: 20px; }</style>
 </head>
 <body>
 
