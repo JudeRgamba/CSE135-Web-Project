@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Echo Form</title>
+        <link rel="stylesheet" href="/styles.css">
+        <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    </head>
+    <body>
+        <h1>Echo Language Tester</h1>
+
+        <noscript>
+            <p>
+                <strong>Javascript is disabled.</strong><br>
+                The form will submit using GET or POST with 
+                <code>x-www-form-urlencoded</code> encoding.
+            </p>
+        </noscript>
+        <form id="echoForm" action="/cgi-bin/echo-python-name.py" method="GET">
+            <!-- Language Selection -->
+             <label>
+                Language:
+                <select name="language" id="language">
+                    <option value="python">Python</option>
+                    <option value="php">PHP</option>
+                    <option value="js">JavaScript</option>
+                </select>
+             </label>
+
+             <!-- Method Selection -->
+              <label>
+                Method:
+                <select name="method" id="method">
+                    <option value="GET">GET</option>
+                    <option value="POST">POST</option>
+                </select>
+              </label>
+
+              <!-- Encoding -->
+               <label>
+                    Encoding:
+                    <select name="encoding" id="encoding">
+                        <option value="application/x-www-form-urlencoded">x-www-form-urlencoded</option>
+                        <option value="application/json">application/json</option>
+                    </select>
+               </label>
+
+               <!-- Data -->
+                <label>
+                    Name:
+                    <input type="text" name="name" value="Thomas">
+                </label>
+                <label>
+                    Message: 
+                    <input type="text" name="message" value="Hello echo">
+                </label>
+
+                <button type="submit">Send</button>
+        </form>
+        <hr>
+
+        <h2>Response</h2>
+        <pre id="output">(waiting for request)</pre>
+
+        <script>
+            (function (){
+                const form = document.getElementById("echoForm");
+                const output = document.getElementById("output");
+
+                const endpoints = {
+                    python: "/cgi-bin/echo-python-name.py",
+                    php: "/cgi-bin/echo-php-name.php",
+                    js: "/cgi-bin/echo-nodejs-name.js"
+                };
+
+                  // Enhance options
+                const methodSelect = document.getElementById("method");
+                methodSelect.insertAdjacentHTML("beforeend", `
+                    <option value="PUT">PUT</option>
+                    <option value="DELETE">DELETE</option>
+                `);
+
+                const encodingSelect = document.getElementById("encoding");
+                encodingSelect.insertAdjacentHTML("beforeend", `
+                    <option value="application/json">application/json</option>
+                `);
+
+
+                form.addEventListener("submit", function (e) {
+                    e.preventDefault();
+
+                    const lang = form.language.value;
+                    const method = form.method.value;
+                    const encoding = form.encoding.value;
+                    const data = {
+                        name: form.name.value,
+                        message: form.message.value
+                    };
+
+                    let body = null;
+                    let headers = {};
+
+                    if (encoding === "application/json") {
+                        body = JSON.stringify(data);
+                        headers["Content-Type"] = encoding;
+                    } else {
+                        body = new URLSearchParams(data).toString();
+                        headers["Content-Type"] = encoding;
+                    }
+
+                    fetch(endpoints[lang], {
+                        method,
+                        headers,
+                        body: method === "GET" ? null : body
+                    })
+                        .then(r => r.text())
+                        .then(text => output.textContent = text)
+                        .catch(err => output.textContent = err.toString());
+                });
+            })();
+        </script>
+    </body>
+</html>
