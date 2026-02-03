@@ -76,6 +76,15 @@ html = f"""
 <!DOCTYPE html>
 <html>
 <head><title>Python State Demo</title></head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-L0VNC8ERGE"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-L0VNC8ERGE');
+</script>
 <style>body {{ font-family: 'Trebuchet MS', sans-serif; padding: 20px; }}</style>
 <body>
 """

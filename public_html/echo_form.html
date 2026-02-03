@@ -1,242 +1,251 @@
 
 <!DOCTYPE html>
 <html lang="en">
-    <head>
-        <meta charset="UTF-8" />
-        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-        <title>Echo Form</title>
-        <link rel="stylesheet" href="/styles.css">
-        <link rel="icon" type="image/x-icon" href="/favicon.ico">
-    </head>
-    <body>
-        <h1>Echo Language Tester</h1>
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Echo Form</title>
+    <link rel="stylesheet" href="/styles.css">
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+</head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-L0VNC8ERGE"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
 
-        <noscript>
-            <div class="warning">
-                <p>
-                    <strong>Javascript is disabled.</strong><br>
-                    The form will submit using the selected method (GET or POST only) with 
-                    <code>x-www-form-urlencoded</code> encoding.<br>
-                    <strong>Note:</strong> PUT, DELETE methods and JSON encoding require JavaScript to be enabled.
-                </p>
-            </div>
-        </noscript>
+  gtag('config', 'G-L0VNC8ERGE');
+</script>
+<body>
+    <h1>Echo Language Tester</h1>
 
-        <!-- Main form that works with and without JS -->
-        <form id="echoForm" action="/cgi-bin/python/echo-python-name.py" method="POST">
-            
-            <!-- Language Selection -->
-            <div class="field-group">
-                <label for="language">Language:</label>
-                <select name="language" id="language">
-                    <option value="python">Python</option>
-                    <option value="php">PHP</option>
-                    <option value="js">JavaScript (Node.js)</option>
-                </select>
-            </div>
+    <noscript>
+        <div class="warning">
+            <p>
+                <strong>Javascript is disabled.</strong><br>
+                The form will submit using the selected method (GET or POST only) with 
+                <code>x-www-form-urlencoded</code> encoding.<br>
+                <strong>Note:</strong> PUT, DELETE methods and JSON encoding require JavaScript to be enabled.
+            </p>
+        </div>
+    </noscript>
 
-            <!-- Method Selection -->
-            <div class="field-group">
-                <label for="method">HTTP Method:</label>
-                <select name="method" id="method">
-                    <option value="GET">GET</option>
-                    <option value="POST">POST</option>
-                    <!-- PUT and DELETE added via JavaScript -->
-                </select>
-            </div>
+    <!-- Main form that works with and without JS -->
+    <form id="echoForm" action="/cgi-bin/python/echo-python-name.py" method="POST">
+        
+        <!-- Language Selection -->
+        <div class="field-group">
+            <label for="language">Language:</label>
+            <select name="language" id="language">
+                <option value="python">Python</option>
+                <option value="php">PHP</option>
+                <option value="js">JavaScript (Node.js)</option>
+            </select>
+        </div>
 
-            <!-- Encoding -->
-            <div class="field-group">
-                <label for="encoding">Encoding:</label>
-                <select name="encoding" id="encoding">
-                    <option value="application/x-www-form-urlencoded">x-www-form-urlencoded</option>
-                    <!-- JSON option added via JavaScript -->
-                </select>
-            </div>
+        <!-- Method Selection -->
+        <div class="field-group">
+            <label for="method">HTTP Method:</label>
+            <select name="method" id="method">
+                <option value="GET">GET</option>
+                <option value="POST">POST</option>
+                <!-- PUT and DELETE added via JavaScript -->
+            </select>
+        </div>
 
-            <!-- Dynamic fields based on method -->
-            <div id="fieldContainer">
-                <!-- Default fields for GET/POST -->
-                <div id="getPostFields" class="method-fields">
-                    <div class="field-group">
-                        <label for="name">Name:</label>
-                        <input type="text" name="name" id="name" value="Thomas">
-                    </div>
-                    <div class="field-group">
-                        <label for="message">Message:</label>
-                        <input type="text" name="message" id="message" value="Hello echo">
-                    </div>
+        <!-- Encoding -->
+        <div class="field-group">
+            <label for="encoding">Encoding:</label>
+            <select name="encoding" id="encoding">
+                <option value="application/x-www-form-urlencoded">x-www-form-urlencoded</option>
+                <!-- JSON option added via JavaScript -->
+            </select>
+        </div>
+
+        <!-- Dynamic fields based on method -->
+        <div id="fieldContainer">
+            <!-- Default fields for GET/POST -->
+            <div id="getPostFields" class="method-fields">
+                <div class="field-group">
+                    <label for="name">Name:</label>
+                    <input type="text" name="name" id="name" value="Thomas">
                 </div>
-
-                <!-- Fields for PUT (hidden by default, shown via JS) -->
-                <div id="putFields" class="method-fields hidden">
-                    <div class="field-group">
-                        <label for="putId">Resource ID:</label>
-                        <input type="text" name="id" id="putId" value="12345">
-                    </div>
-                    <div class="field-group">
-                        <label for="putData">Updated Data:</label>
-                        <input type="text" name="data" id="putData" value="Updated content">
-                    </div>
-                    <div class="field-group">
-                        <label for="putTimestamp">Timestamp:</label>
-                        <input type="text" name="timestamp" id="putTimestamp" value="">
-                    </div>
-                </div>
-
-                <!-- Fields for DELETE (hidden by default, shown via JS) -->
-                <div id="deleteFields" class="method-fields hidden">
-                    <div class="field-group">
-                        <label for="deleteId">Resource ID to Delete:</label>
-                        <input type="text" name="id" id="deleteId" value="12345">
-                    </div>
-                    <div class="field-group">
-                        <label for="deleteReason">Reason (optional):</label>
-                        <input type="text" name="reason" id="deleteReason" value="No longer needed">
-                    </div>
+                <div class="field-group">
+                    <label for="message">Message:</label>
+                    <input type="text" name="message" id="message" value="Hello echo">
                 </div>
             </div>
 
-            <button type="submit">Send Request</button>
-        </form>
+            <!-- Fields for PUT (hidden by default, shown via JS) -->
+            <div id="putFields" class="method-fields hidden">
+                <div class="field-group">
+                    <label for="putId">Resource ID:</label>
+                    <input type="text" name="id" id="putId" value="12345">
+                </div>
+                <div class="field-group">
+                    <label for="putData">Updated Data:</label>
+                    <input type="text" name="data" id="putData" value="Updated content">
+                </div>
+                <div class="field-group">
+                    <label for="putTimestamp">Timestamp:</label>
+                    <input type="text" name="timestamp" id="putTimestamp" value="">
+                </div>
+            </div>
 
-        <hr>
+            <!-- Fields for DELETE (hidden by default, shown via JS) -->
+            <div id="deleteFields" class="method-fields hidden">
+                <div class="field-group">
+                    <label for="deleteId">Resource ID to Delete:</label>
+                    <input type="text" name="id" id="deleteId" value="12345">
+                </div>
+                <div class="field-group">
+                    <label for="deleteReason">Reason (optional):</label>
+                    <input type="text" name="reason" id="deleteReason" value="No longer needed">
+                </div>
+            </div>
+        </div>
 
-        <h2>Response</h2>
-        <pre id="output">(waiting for request)</pre>
+        <button type="submit">Send Request</button>
+    </form>
 
-        <script>
-            (function (){
-                const form = document.getElementById("echoForm");
-                const output = document.getElementById("output");
-                const languageSelect = document.getElementById("language");
-                const methodSelect = document.getElementById("method");
-                const encodingSelect = document.getElementById("encoding");
+    <hr>
 
-                // Endpoint mapping
-                const endpoints = {
-                    python: "/cgi-bin/python/echo-python-name.py",
-                    php: "/cgi-bin/php/echo-php-name.php",
-                    js: "/cgi-bin/nodeJS/echo-nodejs-name.js"
-                };
+    <h2>Response</h2>
+    <pre id="output">(waiting for request)</pre>
 
-                // Field containers
-                const getPostFields = document.getElementById("getPostFields");
-                const putFields = document.getElementById("putFields");
-                const deleteFields = document.getElementById("deleteFields");
+    <script>
+        (function (){
+            const form = document.getElementById("echoForm");
+            const output = document.getElementById("output");
+            const languageSelect = document.getElementById("language");
+            const methodSelect = document.getElementById("method");
+            const encodingSelect = document.getElementById("encoding");
 
-                // Enhance options with JavaScript-only methods
-                methodSelect.insertAdjacentHTML("beforeend", `
-                    <option value="PUT">PUT</option>
-                    <option value="DELETE">DELETE</option>
-                `);
+            // Endpoint mapping
+            const endpoints = {
+                python: "/cgi-bin/python/echo-python-name.py",
+                php: "/cgi-bin/php/echo-php-name.php",
+                js: "/cgi-bin/nodeJS/echo-nodejs-name.js"
+            };
 
-                // Add JSON encoding option
-                encodingSelect.insertAdjacentHTML("beforeend", `
-                    <option value="application/json">application/json</option>
-                `);
+            // Field containers
+            const getPostFields = document.getElementById("getPostFields");
+            const putFields = document.getElementById("putFields");
+            const deleteFields = document.getElementById("deleteFields");
 
-                // Function to show appropriate fields based on selected method
-                function updateFieldsForMethod() {
-                    const method = methodSelect.value;
-                    
-                    // Hide all field groups
-                    getPostFields.classList.add("hidden");
-                    putFields.classList.add("hidden");
-                    deleteFields.classList.add("hidden");
+            // Enhance options with JavaScript-only methods
+            methodSelect.insertAdjacentHTML("beforeend", `
+                <option value="PUT">PUT</option>
+                <option value="DELETE">DELETE</option>
+            `);
 
-                    // Show appropriate fields
-                    switch(method) {
-                        case "GET":
-                        case "POST":
-                            getPostFields.classList.remove("hidden");
-                            break;
-                        case "PUT":
-                            putFields.classList.remove("hidden");
-                            // Set current timestamp
-                            document.getElementById("putTimestamp").value = new Date().toISOString();
-                            break;
-                        case "DELETE":
-                            deleteFields.classList.remove("hidden");
-                            break;
-                    }
-                }
+            // Add JSON encoding option
+            encodingSelect.insertAdjacentHTML("beforeend", `
+                <option value="application/json">application/json</option>
+            `);
 
-                // Function to update form action based on language selection
-                function updateFormAction() {
-                    const lang = languageSelect.value;
-                    form.action = endpoints[lang];
-                }
-
-                // Listen for method changes
-                methodSelect.addEventListener("change", updateFieldsForMethod);
+            // Function to show appropriate fields based on selected method
+            function updateFieldsForMethod() {
+                const method = methodSelect.value;
                 
-                // Listen for language changes
-                languageSelect.addEventListener("change", updateFormAction);
+                // Hide all field groups
+                getPostFields.classList.add("hidden");
+                putFields.classList.add("hidden");
+                deleteFields.classList.add("hidden");
 
-                // Initialize with correct fields showing
-                updateFieldsForMethod();
+                // Show appropriate fields
+                switch(method) {
+                    case "GET":
+                    case "POST":
+                        getPostFields.classList.remove("hidden");
+                        break;
+                    case "PUT":
+                        putFields.classList.remove("hidden");
+                        // Set current timestamp
+                        document.getElementById("putTimestamp").value = new Date().toISOString();
+                        break;
+                    case "DELETE":
+                        deleteFields.classList.remove("hidden");
+                        break;
+                }
+            }
 
-                // Handle form submission with fetch API
-                form.addEventListener("submit", function (e) {
-                    e.preventDefault();
+            // Function to update form action based on language selection
+            function updateFormAction() {
+                const lang = languageSelect.value;
+                form.action = endpoints[lang];
+            }
 
-                    const lang = languageSelect.value;
-                    const method = methodSelect.value;
-                    const encoding = encodingSelect.value;
-                    
-                    // Gather form data based on visible fields
-                    let data = {};
-                    const visibleFields = document.querySelector(".method-fields:not(.hidden)");
-                    const inputs = visibleFields.querySelectorAll("input[name]");
-                    
-                    inputs.forEach(input => {
-                        if (input.value) {
-                            data[input.name] = input.value;
-                        }
-                    });
+            // Listen for method changes
+            methodSelect.addEventListener("change", updateFieldsForMethod);
+            
+            // Listen for language changes
+            languageSelect.addEventListener("change", updateFormAction);
 
-                    let body = null;
-                    let headers = {};
+            // Initialize with correct fields showing
+            updateFieldsForMethod();
 
-                    // Prepare request body based on encoding
-                    if (encoding === "application/json") {
-                        body = JSON.stringify(data);
-                        headers["Content-Type"] = "application/json";
-                    } else {
-                        body = new URLSearchParams(data).toString();
-                        headers["Content-Type"] = "application/x-www-form-urlencoded";
+            // Handle form submission with fetch API
+            form.addEventListener("submit", function (e) {
+                e.preventDefault();
+
+                const lang = languageSelect.value;
+                const method = methodSelect.value;
+                const encoding = encodingSelect.value;
+                
+                // Gather form data based on visible fields
+                let data = {};
+                const visibleFields = document.querySelector(".method-fields:not(.hidden)");
+                const inputs = visibleFields.querySelectorAll("input[name]");
+                
+                inputs.forEach(input => {
+                    if (input.value) {
+                        data[input.name] = input.value;
                     }
+                });
 
-                    // Show loading state
-                    output.textContent = "Sending request...";
+                let body = null;
+                let headers = {};
 
-                    // Make the request
-                    fetch(endpoints[lang], {
-                        method: method,
-                        headers: headers,
-                        body: method === "GET" ? null : body
+                // Prepare request body based on encoding
+                if (encoding === "application/json") {
+                    body = JSON.stringify(data);
+                    headers["Content-Type"] = "application/json";
+                } else {
+                    body = new URLSearchParams(data).toString();
+                    headers["Content-Type"] = "application/x-www-form-urlencoded";
+                }
+
+                // Show loading state
+                output.textContent = "Sending request...";
+
+                // Make the request
+                fetch(endpoints[lang], {
+                    method: method,
+                    headers: headers,
+                    body: method === "GET" ? null : body
+                })
+                    .then(response => {
+                        // Show status
+                        const status = `Status: ${response.status} ${response.statusText}\n\n`;
+                        return response.text().then(text => status + text);
                     })
-                        .then(response => {
-                            // Show status
-                            const status = `Status: ${response.status} ${response.statusText}\n\n`;
-                            return response.text().then(text => status + text);
-                        })
-                        .then(text => {
-                            output.textContent = text;
-                        })
-                        .catch(err => {
-                            output.textContent = "Error: " + err.toString();
-                        });
-                });
+                    .then(text => {
+                        output.textContent = text;
+                    })
+                    .catch(err => {
+                        output.textContent = "Error: " + err.toString();
+                    });
+            });
 
-                // For no-JS fallback: Update form method attribute when method select changes
-                methodSelect.addEventListener("change", function() {
-                    if (this.value === "GET" || this.value === "POST") {
-                        form.method = this.value;
-                    }
-                });
-            })();
-        </script>
-    </body>
+            // For no-JS fallback: Update form method attribute when method select changes
+            methodSelect.addEventListener("change", function() {
+                if (this.value === "GET" || this.value === "POST") {
+                    form.method = this.value;
+                }
+            });
+        })();
+    </script>
+</body>
 </html>
