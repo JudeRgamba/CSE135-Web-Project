@@ -50,7 +50,7 @@ process.stdin.on('end', () => {
     if (query.action === 'clear') {
         if (fs.existsSync(sessFile)) fs.unlinkSync(sessFile);
         console.log("Content-Type: text/html");
-        console.log("Location: state-node-session.js");
+        console.log("Location: state-nodejs-session.js");
         console.log("");
         return;
     }
@@ -62,7 +62,7 @@ process.stdin.on('end', () => {
         
         console.log(`Set-Cookie: ${COOKIE_NAME}=${session.id}; Path=/`);
         console.log("Content-Type: text/html");
-        console.log("Location: state-node-session.js");
+        console.log("Location: state-nodejs-session.js");
         console.log("");
         return;
     }
@@ -92,7 +92,7 @@ process.stdin.on('end', () => {
                 <p>This data is stored via NodeJS FileSystem.</p>
             </div>
             <br>
-            <a href="state-node-session.js?action=clear"><button>Clear Data</button></a>
+            <a href="state-nodejs-session.js?action=clear"><button>Clear Data</button></a>
         `);
     } else {
         // View 1
@@ -100,7 +100,7 @@ process.stdin.on('end', () => {
             <h1>NodeJS: Input Screen</h1>
             <div style="border: 1px solid #ccc; padding: 15px;">
                 <p>No session data found. Please enter your name.</p>
-                <form method="POST" action="state-node-session.js">
+                <form method="POST" action="state-nodejs-session.js">
                     <input type="text" name="username" placeholder="Enter your name" required>
                     <button type="submit">Save Session</button>
                 </form>
