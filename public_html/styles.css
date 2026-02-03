@@ -14,6 +14,9 @@ header {
 }
  
 .hw-info {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
     background-color: #777B7E;
     padding: 10px 5px;
 }
@@ -32,4 +35,9 @@ img {
     flex-direction: column;
     justify-content: center;
     align-items: center;
+}
+
+ul {
+    padding-left: 20px;
+    margin-left: 0;
 }
