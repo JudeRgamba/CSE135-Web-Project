@@ -5,27 +5,96 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Jude Gamba</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../styles.css">
   <link rel="icon" type="image/x-icon" href="../favicon.ico">
 </head>
 
 <body>
-  <div class="container">
-    <div>
-      <p>Hi, I'm Jude Gamba</p>
-      <p>I am a 3rd year computer science major at warren college</p>
-      <h2>A little bit about me:</h2>
-      <p>I enjoy the outdoors a lot. I love spending time hiking with friends and exploring
-        new places. I also like trying out new restaurants and frequently going to different cafes.
-        I hope to learn a lot more about web development in this class and I am excited to try my
-        hardest to succeed.
-      </p>
+
+  <!-- ── SIDEBAR ── -->
+  <nav class="sidebar">
+    <div class="sidebar-logo">
+      <div class="sidebar-logo-icon">C</div>
+      <div>
+        <div class="sidebar-logo-text">CSE 135</div>
+        <div class="sidebar-logo-sub">Winter 2025</div>
+      </div>
     </div>
-    <div class="profile-img">
-      <img width="400" src="profile.jpeg" alt="image of jude gamba">
+
+    <span class="sidebar-section-label">Navigation</span>
+    <a href="../index.html" class="sidebar-item">
+      <span class="icon">🏠</span> Home
+    </a>
+    <a href="#about" class="sidebar-item active">
+      <span class="icon">👤</span> About Jude
+    </a>
+
+    <div class="sidebar-footer">
+      <div id="sidebar-time"></div>
     </div>
-  </div>
-  
-  <a href="/">Back to Home</a>
+  </nav>
+
+  <!-- ── MAIN ── -->
+  <main class="main-content">
+
+    <!-- PAGE HEADER -->
+    <div class="page-header" id="about">
+      <span class="page-emoji">👤</span>
+      <h1 class="page-title">Jude Gamba</h1>
+      <p class="page-subtitle">3rd Year · Computer Science · Warren College</p>
+      <div class="page-meta">
+        <span class="tag">🎓 UCSD</span>
+        <span class="tag">💻 CS Major</span>
+        <span class="tag">🏔️ Outdoors</span>
+      </div>
+    </div>
+
+    <hr class="divider">
+
+    <!-- PROFILE + BIO -->
+    <div class="section">
+      <div class="member-layout">
+
+        <div class="member-bio">
+          <div class="section-header">
+            <span class="section-icon">💬</span>
+            <span class="section-title">About Me</span>
+          </div>
+          <div class="callout">
+            <span class="callout-icon">👋</span>
+            <span class="callout-text">Hi, I'm Jude Gamba</span>
+          </div>
+          <p class="member-text">
+            I enjoy the outdoors a lot. I love spending time hiking with friends and exploring
+            new places. I also like trying out new restaurants and frequently going to different cafes.
+            I hope to learn a lot more about web development in this class and I am excited to try my
+            hardest to succeed.
+          </p>
+        </div>
+
+        <div class="member-photo">
+          <img src="profile.jpeg" alt="Photo of Jude Gamba">
+        </div>
+
+      </div>
+    </div>
+
+    <hr class="divider">
+
+    <a href="../index.html" class="back-link">
+      <span>←</span> Back to Home
+    </a>
+
+  </main>
+  <script>
+    function updateTime() {
+      const sb = document.getElementById('sidebar-time');
+      if (sb) sb.textContent = `Live @ ${new Date().toLocaleString()}`;
+    }
+    updateTime();
+    setInterval(updateTime, 1000);
+  </script>
+
 </body>
 </html>

@@ -9,103 +9,267 @@ window.plausible=window.plausible||function(){(plausible.q=plausible.q||[]).push
 plausible.init()
 </script>
 <script src="https://cdn.logr-in.com/LogRocket.min.js" crossorigin="anonymous"></script>
-<script>window.LogRocket && window.LogRocket.init('sucjl8/cse-135-website');</script> 
+<script>window.LogRocket && window.LogRocket.init('sucjl8/cse-135-website');</script>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>CSE 135</title>
-<link rel="stylesheet" href="styles.css">
 <link rel="icon" type="image/x-icon" href="favicon.ico">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
 </head>
+
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-L0VNC8ERGE"></script>
 <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
-
   gtag('config', 'G-L0VNC8ERGE');
 </script>
-<body>
-    <header>
-        <section class="title">
-            <h1>CSE 135</h1>
-            <h2>Winter 2025</h2>
-        </section>
-        <section class="team">
-            <h3>Team Members</h3>
-            <p>This team will be the greatest of all time</p>
-            <ul>
-                <li><a href="members/jude.html">Jude Gamba</a></li>
-                <li>Me</li>
-                <li>Myself</li>
-                <li>I</li>
-            </ul>
-        </section>
-    </header>
-    <section class="main">
-        <h2 class="homework">Homework 1</h2>
-        <div class="hw-info">
-            <ul>
-                <li><a href="hello.php">Hello PHP</a></li>
-                <li><a href="report.html">Report</a></li>
-            </ul>
-        </div>
-        </section>
-        <h2 class="homework">Homework 2</h2>
-        <div class="hw-info">
-            <div>
-                <h3>Perl</h3>
-                <ul>
-                    <li><a href="/cgi-bin/perl/perl-hello-html-world.pl">Hello, Perl!</a></li>
-                    <li><a href="/cgi-bin/perl/perl-hello-json-world.pl">Hello, Perl!(JSON)</a></li>
-                    <li><a href="/cgi-bin/perl/perl-env.pl">Environment Variables</a></li>
-                    <li><a href="/cgi-bin/perl/perl-get-echo.pl">Get Echo</a></li>
-                    <li><a href="/cgi-bin/perl/perl-post-echo.pl">POST Echo</a></li>
-                    <li><a href="/cgi-bin/perl/perl-general-echo.pl">General Echo</a></li>
-                    <li><a href="/cgi-bin/perl/perl-hello-html-world.pl">Sessioning</a></li>
-                </ul>
-            </div>
-            <div>
-                <h3>Python</h3>
-                <ul>
-                    <li><a href="/cgi-bin/python/hello-html-python-name.py">Hello, Python!</a></li>
-                    <li><a href="/cgi-bin/python/hello-json-python-name.py">Hello, Python!(JSON)</a></li>
-                    <li><a href="/cgi-bin/python/environment-python-name.py">Environment Variables</a></li>
-                    <li><a href="/echo_form.html">General Echo</ahref></li>
-                    <li><a href="/cgi-bin/python/state-python-session.py">Sessioning</a></li>
-                </ul>
-            </div>
-            <div>
-                <h3>PHP</h3>
-                <ul>
-                    <li><a href="/cgi-bin/php/hello-html-php-name.php">Hello, PHP!</a></li>
-                    <li><a href="/cgi-bin/php/hello-json-php-name.php">Hello, PHP!(JSON)</a></li>
-                    <li><a href="/cgi-bin/php/environment-php-name.php">Environment Variables</a></li>
-                    <li><a href="/echo_form.html">General Echo</a></li>
-                    <li><a href="/cgi-bin/php/state-php-session.php">Sessioning</a></li>
-                </ul>
-            </div>
-            <div>
-                <h3>NodeJS</h3>
-                <ul>
-                    <li><a href="/cgi-bin/nodeJS/hello-html-nodejs-name.js">Hello, NodeJS!</a></li>
-                    <li><a href="/cgi-bin/nodeJS/hello-json-nodejs-name.js">Hello, NodeJS!(JSON)</a></li>
-                    <li><a href="/cgi-bin/nodeJS/environment-nodejs-name.js">Environment Variables</a></li>
-                    <li><a href="/echo_form.html">General Echo</a></li>
-                    <li><a href="/cgi-bin/nodeJS/state-nodejs-session.js">Sessioning</a></li>
-                </ul>
-            </div>
-        </div>
-        <h2 class="homework">Analystics App</h2>
-        <div class="hw-info">TBD</div>
-    </section>
-    
 
-  
+<!-- ── SIDEBAR ── -->
+  <nav class="sidebar">
+    <div class="sidebar-logo">
+      <div class="sidebar-logo-icon">C</div>
+      <div>
+        <div class="sidebar-logo-text">CSE 135</div>
+        <div class="sidebar-logo-sub">Winter 2025</div>
+      </div>
+    </div>
+
+    <span class="sidebar-section-label">Pages</span>
+    <a href="#overview" class="sidebar-item active">
+      <span class="icon">🏠</span> Overview
+    </a>
+    <a href="#team" class="sidebar-item">
+      <span class="icon">👥</span> Team
+    </a>
+    <a href="#hw1" class="sidebar-item">
+      <span class="icon">📄</span> Homework 1
+    </a>
+    <a href="#hw2" class="sidebar-item">
+      <span class="icon">📄</span> Homework 2
+    </a>
+    <a href="#analytics" class="sidebar-item">
+      <span class="icon">📊</span> Analytics App
+    </a>
+
+    <div class="sidebar-footer">
+      <div id="sidebar-time"></div>
+    </div>
+  </nav>
+
+  <!-- ── MAIN ── -->
+  <main class="main-content">
+
+    <!-- PAGE HEADER -->
+    <div class="page-header" id="overview">
+      <span class="page-emoji">📘</span>
+      <h1 class="page-title">CSE 135</h1>
+      <p class="page-subtitle">Winter 2025 · Online Technologies</p>
+      <div class="page-meta">
+        <span class="tag">🎓 UCSD</span>
+        <span class="tag">💻 Web Dev</span>
+        <span class="tag status-badge status-done"><span class="status-dot"></span>Active</span>
+      </div>
+    </div>
+
+    <hr class="divider">
+
+    <!-- TEAM SECTION -->
+    <div class="section" id="team">
+      <div class="section-header">
+        <span class="section-icon">👥</span>
+        <span class="section-title">Team Members</span>
+      </div>
+      <div class="callout">
+        <span class="callout-icon">💬</span>
+        <span class="callout-text">This team will be the greatest of all time</span>
+      </div>
+      <div class="team-grid">
+        <div class="team-card">
+          <div class="team-avatar">JG</div>
+          <div>
+            <a href="members/jude.html"><div class="team-name">Jude Gamba</div></a>
+          </div>
+        </div>
+        <div class="team-card">
+          <div class="team-avatar">Me</div>
+          <div class="team-name">Me</div>
+        </div>
+        <div class="team-card">
+          <div class="team-avatar">My</div>
+          <div class="team-name">Myself</div>
+        </div>
+        <div class="team-card">
+          <div class="team-avatar">I</div>
+          <div class="team-name">I</div>
+        </div>
+      </div>
+    </div>
+
+    <hr class="divider">
+
+    <!-- HOMEWORK 1 -->
+    <div class="section" id="hw1">
+      <div class="section-header">
+        <span class="section-icon">📄</span>
+        <span class="section-title">Homework 1</span>
+        <span class="status-badge status-done" style="margin-left:auto"><span class="status-dot"></span>Done</span>
+      </div>
+      <div class="hw-block">
+        <button class="hw-toggle open" onclick="toggleHW(this)">
+          <span class="hw-toggle-arrow">▶</span>
+          <span class="hw-toggle-label">HW1 Resources</span>
+          <span class="hw-toggle-badge">2 links</span>
+        </button>
+        <div class="hw-body open">
+          <ul class="simple-link-list">
+            <li><a href="hello.php">Hello PHP</a></li>
+            <li><a href="report.html">Report</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <hr class="divider">
+
+    <!-- HOMEWORK 2 -->
+    <div class="section" id="hw2">
+      <div class="section-header">
+        <span class="section-icon">📄</span>
+        <span class="section-title">Homework 2</span>
+        <span class="status-badge status-done" style="margin-left:auto"><span class="status-dot"></span>Done</span>
+      </div>
+
+      <!-- Perl -->
+      <div class="hw-block">
+        <button class="hw-toggle open" onclick="toggleHW(this)">
+          <span class="hw-toggle-arrow">▶</span>
+          <span class="hw-toggle-label">🐪 Perl</span>
+          <span class="hw-toggle-badge">7 links</span>
+        </button>
+        <div class="hw-body open">
+          <ul class="simple-link-list">
+            <li><a href="/cgi-bin/perl/perl-hello-html-world.pl">Hello, Perl!</a></li>
+            <li><a href="/cgi-bin/perl/perl-hello-json-world.pl">Hello, Perl! (JSON)</a></li>
+            <li><a href="/cgi-bin/perl/perl-env.pl">Environment Variables</a></li>
+            <li><a href="/cgi-bin/perl/perl-get-echo.pl">Get Echo</a></li>
+            <li><a href="/cgi-bin/perl/perl-post-echo.pl">POST Echo</a></li>
+            <li><a href="/cgi-bin/perl/perl-general-echo.pl">General Echo</a></li>
+            <li><a href="/cgi-bin/perl/perl-hello-html-world.pl">Sessioning</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Python -->
+      <div class="hw-block">
+        <button class="hw-toggle" onclick="toggleHW(this)">
+          <span class="hw-toggle-arrow">▶</span>
+          <span class="hw-toggle-label">🐍 Python</span>
+          <span class="hw-toggle-badge">5 links</span>
+        </button>
+        <div class="hw-body">
+          <ul class="simple-link-list">
+            <li><a href="/cgi-bin/python/hello-html-python-name.py">Hello, Python!</a></li>
+            <li><a href="/cgi-bin/python/hello-json-python-name.py">Hello, Python! (JSON)</a></li>
+            <li><a href="/cgi-bin/python/environment-python-name.py">Environment Variables</a></li>
+            <li><a href="/echo_form.html">General Echo</a></li>
+            <li><a href="/cgi-bin/python/state-python-session.py">Sessioning</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- PHP -->
+      <div class="hw-block">
+        <button class="hw-toggle" onclick="toggleHW(this)">
+          <span class="hw-toggle-arrow">▶</span>
+          <span class="hw-toggle-label">🐘 PHP</span>
+          <span class="hw-toggle-badge">5 links</span>
+        </button>
+        <div class="hw-body">
+          <ul class="simple-link-list">
+            <li><a href="/cgi-bin/php/hello-html-php-name.php">Hello, PHP!</a></li>
+            <li><a href="/cgi-bin/php/hello-json-php-name.php">Hello, PHP! (JSON)</a></li>
+            <li><a href="/cgi-bin/php/environment-php-name.php">Environment Variables</a></li>
+            <li><a href="/echo_form.html">General Echo</a></li>
+            <li><a href="/cgi-bin/php/state-php-session.php">Sessioning</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- NodeJS -->
+      <div class="hw-block">
+        <button class="hw-toggle" onclick="toggleHW(this)">
+          <span class="hw-toggle-arrow">▶</span>
+          <span class="hw-toggle-label">🟩 NodeJS</span>
+          <span class="hw-toggle-badge">5 links</span>
+        </button>
+        <div class="hw-body">
+          <ul class="simple-link-list">
+            <li><a href="/cgi-bin/nodeJS/hello-html-nodejs-name.js">Hello, NodeJS!</a></li>
+            <li><a href="/cgi-bin/nodeJS/hello-json-nodejs-name.js">Hello, NodeJS! (JSON)</a></li>
+            <li><a href="/cgi-bin/nodeJS/environment-nodejs-name.js">Environment Variables</a></li>
+            <li><a href="/echo_form.html">General Echo</a></li>
+            <li><a href="/cgi-bin/nodeJS/state-nodejs-session.js">Sessioning</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <hr class="divider">
+
+    <!-- ANALYTICS APP -->
+    <div class="section" id="analytics">
+      <div class="section-header">
+        <span class="section-icon">📊</span>
+        <span class="section-title">Analytics App</span>
+        <span class="status-badge status-wip" style="margin-left:auto"><span class="status-dot"></span>In Progress</span>
+      </div>
+      <div class="tbd-block">
+        <span class="tbd-icon">🚧</span>
+        TBD — coming soon
+      </div>
+    </div>
+
+    <div class="live-timestamp" id="live-ts"></div>
+
+  </main>
+
   <script>
-    document.write(`Live @ ${new Date()}`);
+    // Toggle homework blocks
+    function toggleHW(btn) {
+      btn.classList.toggle('open');
+      const body = btn.nextElementSibling;
+      body.classList.toggle('open');
+    }
+
+    // Live timestamp
+    function updateTime() {
+      const now = new Date();
+      const str = `Live @ ${now.toLocaleString()}`;
+      const el = document.getElementById('live-ts');
+      const sb = document.getElementById('sidebar-time');
+      if (el) el.textContent = str;
+      if (sb) sb.textContent = str;
+    }
+    updateTime();
+    setInterval(updateTime, 1000);
+
+    // Sidebar active link on scroll
+    const sections = document.querySelectorAll('[id]');
+    const navLinks = document.querySelectorAll('.sidebar-item');
+    window.addEventListener('scroll', () => {
+      let current = '';
+      sections.forEach(s => {
+        if (window.scrollY >= s.offsetTop - 120) current = s.id;
+      });
+      navLinks.forEach(a => {
+        a.classList.remove('active');
+        if (a.getAttribute('href') === '#' + current) a.classList.add('active');
+      });
+    });
   </script>
 
 </body>
-
 </html>
